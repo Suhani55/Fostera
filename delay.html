@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fostera - Focus Mode</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Inline fallback styling (in case style.css doesn’t load) */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #022b54;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .delay-container {
+      text-align: center;
+      max-width: 500px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .delay-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #374151;
+    }
+    .delay-message {
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+    .countdown-container {
+      margin: 20px 0;
+    }
+  
+   .countdown-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 6px solid var(--theme-color, #3b82f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  position: relative;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--theme-color, #3b82f6);
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.countdown-number {
+  position: absolute;
+  font-size: 2.2rem;
+  color: var(--theme-color, #3b82f6);
+  font-weight: 600;
+}
+
+    .delay-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+  
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+    .btn-primary:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+    .focus-quote {
+      margin-top: 15px;
+      font-style: italic;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body class="delay-body">
+  <div class="delay-container">
+    <h1 class="delay-title">🎯 Focus Mode Active</h1>
+    <p class="delay-message">This site is blocked during Focus Mode</p>
+
+   <div class="countdown-container">
+  <div class="countdown-circle">
+    <span id="countdown" class="countdown-number">15</span>
+  </div>
+  <p class="countdown-text">Redirecting in <span id="countdown-text">15</span> seconds</p>
+  
+
+</div>
+
+    <!-- Action Buttons -->
+    <div class="delay-actions">
+      <button id="continue-btn" class="btn btn-primary" disabled>Continue to Site</button>
+      <button id="cancel-btn" class="btn btn-secondary">Stay Focused</button>
+    </div>
+
+    <!-- Motivational Quote -->
+    <div class="motivation-section">
+      <p id="focus-quote" class="focus-quote"></p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="quotes.js"></script>
+  <script src="delay.js"></script>
+</body>
+</html>

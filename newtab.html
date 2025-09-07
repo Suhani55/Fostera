@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fostera - New Tab</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9fafb;
+      color: #333;
+    }
+
+    .newtab-container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .newtab-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .app-title {
+      font-size: 2.2rem;
+      margin: 0;
+      color: #2563eb;
+    }
+
+    .app-subtitle {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    .quote-section {
+      text-align: center;
+      margin: 20px 0;
+      font-style: italic;
+      color: #444;
+      background: #eef2ff;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .time-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .time-number {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .usage-bar {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .usage-fill {
+      height: 100%;
+      width: 0%;
+      background: #2563eb;
+      transition: width 0.5s ease;
+    }
+
+    .sites-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sites-list p {
+      color: #666;
+      margin: 0;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+    }
+
+    .stat-label {
+      color: #555;
+    }
+
+    .stat-value {
+      font-weight: bold;
+    }
+
+    .newtab-footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="newtab-container">
+    <header class="newtab-header">
+      <h1 class="app-title">🌱 Fostera</h1>
+      <p class="app-subtitle">Your Digital Wellbeing Dashboard</p>
+    </header>
+
+    <div class="quote-section">
+      <p id="motivational-quote">Loading quote...</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Today's Usage -->
+      <div class="card time-card">
+        <h2>⏱ Today's Usage</h2>
+        <div class="time-display">
+          <span id="total-time" class="time-number">0m</span>
+          <div id="usage-bar" class="usage-bar">
+            <div id="usage-fill" class="usage-fill"></div>
+          </div>
+        </div>
+        <p id="time-category" class="time-category">No data yet</p>
+      </div>
+
+      <!-- Top Sites -->
+      <div class="card sites-card">
+        <h2>🌍 Top Sites Today</h2>
+        <div id="top-sites" class="sites-list">
+          <p class="no-data">No browsing data yet</p>
+        </div>
+      </div>
+
+      <!-- Weekly Overview -->
+      <div class="card stats-card">
+        <h2>📊 Weekly Overview</h2>
+        <div id="weekly-stats" class="weekly-stats">
+          <div class="stat-item">
+            <span class="stat-label">This Week</span>
+            <span id="weekly-total" class="stat-value">0h 0m</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Daily Average</span>
+            <span id="daily-average" class="stat-value">0h 0m</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Focus Sessions</span>
+            <span id="focus-sessions" class="stat-value">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="newtab-footer">
+      <p>✨ Focus on what matters most today</p>
+    </footer>
+  </div>
+
+  <script src="quotes.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>

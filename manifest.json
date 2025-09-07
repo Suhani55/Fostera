@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Fostera",
+  "version": "1.0.0",
+  "description": "Digital wellbeing extension with screen time tracking, focus mode, and motivational quotes",
+  "permissions": [
+    "tabs",
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fostera"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["delay.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

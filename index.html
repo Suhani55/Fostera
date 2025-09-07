@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fostera - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🌱 Welcome to Fostera</h1>
+    <p>Your digital wellbeing companion.</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="links">
+    <a href="popup.html" target="_blank">📌 Open Popup</a>
+    <a href="newtab.html" target="_blank">🆕 New Tab Page</a>
+    <a href="options.html" target="_blank">⚙️ Options</a>
+    <a href="delay.html" target="_blank">⏳ Delay Page</a>
+  </nav>
+
+  <div class="container"> 
+    <!-- Screen Time Tracker -->
+    <section class="tracker">
+      <h2>⏱ Screen Time Tracker</h2>
+      <button onclick="updateScreenTime(prompt('Enter today’s screen time in hours:'))">
+        Check Screen Time
+      </button>
+      <div id="timeReport">No data yet</div>
+      <div id="screenFlag" class="flag-circle"></div>
+      <button onclick="giveFeedback()">Get Feedback</button>
+
+      <!-- XP Progress Bar -->
+      <div class="progress-container">
+        <div id="progressBar"></div>
+      </div>
+    </section>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="modal">
+      <div class="modal-content">
+        <h2>💬 Your Feedback</h2>
+        <p id="feedbackText"></p>
+        <button onclick="closeModal()">Close</button>
+      </div>
+    </div>
+
+    <!-- Focus Mode -->
+    <section id="focus-mode">
+      <h2>🎯 Focus Mode</h2>
+      <button id="startFocus">Start Focus</button>
+      <button id="stopFocus">Stop Focus</button>
+      <p id="focusStatus">Focus mode is OFF</p>
+    </section>
+
+    <!-- Motivational Quotes -->
+    <section id="quotes">
+      <h2>💡 Motivational Quote</h2>
+      <blockquote id="quoteText">Click "New Quote" to get inspired!</blockquote>
+      <button id="newQuote">New Quote</button>
+    </section>
+  </div>
+
+  <footer>
+    <p>Made with ❤️ for a healthier digital life</p>
+  </footer>
+
+  <!-- JS files -->
+  <script src="main.js"></script>
+</body>
+</html>

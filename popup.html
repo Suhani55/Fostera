@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fostera - Popup</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Quick fallback styles so it looks okay without style.css */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9fafb;
+      color: #111827;
+    }
+    .popup-container {
+      padding: 16px;
+      max-width: 360px;
+    }
+    .popup-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .popup-header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #2563eb;
+    }
+    .popup-header p {
+      margin: 0;
+      font-size: 14px;
+      color: #6b7280;
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+    .section h2 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 20px;
+    }
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0;
+      right: 0; bottom: 0;
+      background-color: #d1d5db;
+      transition: .4s;
+      border-radius: 20px;
+    }
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 14px; width: 14px;
+      left: 3px; bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: .4s;
+    }
+    .toggle input:checked + .toggle-slider {
+      background-color: #2563eb;
+    }
+    .toggle input:checked + .toggle-slider:before {
+      transform: translateX(20px);
+    }
+    .input-group {
+      display: flex;
+      gap: 8px;
+    }
+    .input-group input {
+      flex: 1;
+      padding: 6px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+    }
+    .btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-primary {
+      background-color: #2563eb;
+      color: white;
+    }
+    .btn-secondary {
+      background-color: #6b7280;
+      color: white;
+    }
+    .sites-list, .stats-grid {
+      margin-top: 8px;
+    }
+    .no-data {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stat-item {
+      background: #f3f4f6;
+      padding: 6px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .stat-label {
+      display: block;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .stat-value {
+      font-weight: bold;
+      font-size: 14px;
+      color: #111827;
+    }
+  </style>
+</head>
+<body class="popup-body">
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>Fostera</h1>
+      <p>Digital Wellbeing</p>
+    </header>
+
+    <div class="popup-content">
+      <!-- Focus Mode -->
+      <div class="section">
+        <h2>Focus Mode</h2>
+        <div class="toggle-container">
+          <label class="toggle">
+            <input type="checkbox" id="focus-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+          <span id="focus-status">Off</span>
+        </div>
+      </div>
+
+      <!-- Blocked Sites -->
+      <div class="section" id="blocklist-section">
+        <h2>Blocked Sites</h2>
+        <div class="input-group">
+          <input type="text" id="site-input" placeholder="Enter domain (e.g., facebook.com)" />
+          <button id="add-site-btn" class="btn btn-primary">Add</button>
+        </div>
+        <div id="blocked-sites-list" class="sites-list">
+          <p class="no-data">No blocked sites</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="section">
+        <h2>Today's Stats</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Total Time</span>
+            <span id="popup-total-time" class="stat-value">0m</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Sites Visited</span>
+            <span id="sites-count" class="stat-value">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export -->
+      <div class="section">
+        <h2>Export Data</h2>
+        <button id="export-csv-btn" class="btn btn-secondary">Download CSV Report</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple mock logic so it works in browser too
+    document.getElementById('focus-toggle').addEventListener('change', (e) => {
+      document.getElementById('focus-status').textContent = e.target.checked ? 'On' : 'Off';
+    });
+
+    document.getElementById('add-site-btn').addEventListener('click', () => {
+      const input = document.getElementById('site-input');
+      const site = input.value.trim();
+      if (!site) return;
+
+      const list = document.getElementById('blocked-sites-list');
+      if (list.querySelector('.no-data')) {
+        list.innerHTML = '';
+      }
+
+      const item = document.createElement('div');
+      item.textContent = site;
+      list.appendChild(item);
+      input.value = '';
+    });
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      alert('CSV Export feature will be implemented here.');
+    });
+  </script>
+</body>
+</html>

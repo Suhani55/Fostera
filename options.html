@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fostera - Options</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>⚙ Options - Fostera</h1>
+    <p>Manage your preferences and blocked sites</p>
+  </header>
+
+  <!-- Blocked Sites Manager -->
+  <section>
+    <h2>🚫 Blocked Sites</h2>
+    <input type="text" id="siteInput" placeholder="Enter site URL (e.g. facebook.com)">
+    <button id="addSiteBtn">Add</button>
+
+    <ul id="blockedSitesList"></ul>
+  </section>
+
+  <!-- Preferences -->
+  <section>
+    <h2>🎛 Preferences</h2>
+    <label>
+      <input type="checkbox" id="enableFocusMode"> Enable Focus Mode by default
+    </label>
+    <br>
+    <label>
+      Daily Screen Time Limit (hours):
+      <input type="number" id="screenLimit" min="1" max="24" value="4">
+    </label>
+    <br>
+    <button id="savePreferencesBtn">💾 Save Preferences</button>
+  </section>
+
+  <script src="options.js"></script>
+</body>
+</html>
